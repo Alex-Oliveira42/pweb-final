@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const {MongoClient} = require("mongodb");
 const app = express();
+const path = require('path');
 
 
 app.use(cors());
@@ -18,7 +19,9 @@ async function conectar() {
 
 conectar();
 
-
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'))
+})
 
 app.get("/tipo/:refeição", async (req, res) => {
 
